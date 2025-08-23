@@ -1,0 +1,133 @@
+<!--
+    Programming Level Test - Test Page
+    
+    Developer: Abdullah Al-Asaad
+    Company: ARX-Tech
+    Copyright: © 2025 ARX-Tech. All rights reserved.
+    
+    This page handles the interactive programming tests with timer,
+    question navigation, and answer tracking functionality.
+-->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار البرمجة</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/test.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="test-header">
+            <div class="header-content">
+                <div class="test-info">
+                    <h1 id="test-title">اختبار البرمجة</h1>
+                    <div class="test-meta">
+                        <span id="language-name">JavaScript</span>
+                        <span class="separator">|</span>
+                        <span><i class="fas fa-question-circle"></i> 20 سؤال</span>
+                    </div>
+                </div>
+                <div class="timer-section">
+                    <div class="timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer-display">30:00</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text">
+                <span id="current-question">1</span> من <span id="total-questions">20</span>
+            </div>
+        </div>
+
+        <!-- Question Container -->
+        <main class="question-container">
+            <div class="question-card">
+                <div class="question-header">
+                    <h2 id="question-text">جاري تحميل السؤال...</h2>
+                </div>
+                
+                <div class="options-container" id="options-container">
+                    <!-- Options will be loaded dynamically -->
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="nav-btn prev-btn" id="prev-btn" onclick="previousQuestion()" disabled>
+                        <i class="fas fa-arrow-right"></i>
+                        السؤال السابق
+                    </button>
+                    <button class="nav-btn next-btn" id="next-btn" onclick="nextQuestion()" disabled>
+                        السؤال التالي
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <button class="nav-btn submit-btn" id="submit-btn" onclick="submitTest()" style="display: none;">
+                        <i class="fas fa-check"></i>
+                        إنهاء الاختبار
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Question Navigator -->
+        <div class="question-navigator">
+            <h3>الأسئلة</h3>
+            <div class="questions-grid" id="questions-grid">
+                <!-- Question numbers will be generated dynamically -->
+            </div>
+        </div>
+
+        <!-- Exit Modal -->
+        <div class="modal" id="exit-modal">
+            <div class="modal-content">
+                <h3>تأكيد الخروج</h3>
+                <p>هل أنت متأكد من أنك تريد الخروج من الاختبار؟ سيتم فقدان جميع الإجابات.</p>
+                <div class="modal-buttons">
+                    <button class="btn-cancel" onclick="closeExitModal()">إلغاء</button>
+                    <button class="btn-confirm" onclick="exitTest()">خروج</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Modal -->
+        <div class="modal" id="submit-modal">
+            <div class="modal-content">
+                <h3>تأكيد إنهاء الاختبار</h3>
+                <p id="submit-message">هل أنت متأكد من أنك تريد إنهاء الاختبار؟</p>
+                <div class="modal-buttons">
+                    <button class="btn-cancel" onclick="closeSubmitModal()">إلغاء</button>
+                    <button class="btn-confirm" onclick="confirmSubmit()">إنهاء الاختبار</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exit Button -->
+    <button class="exit-btn" onclick="showExitModal()">
+        <i class="fas fa-times"></i>
+        خروج
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="developer-info">
+                <p>تم التطوير بواسطة: <strong>Abdullah Al-Asaad</strong> | © 2025 <strong>ARX-Tech</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/test.js"></script>
+</body>
+</html>
+
